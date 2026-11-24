@@ -1,0 +1,55 @@
+﻿@model Portfolio.Models.Project
+
+<form asp-action="@(Model.ProjectId == 0 ? "Create" : "Edit")" method="post" class="col-md-8">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="ProjectId" />
+
+    <div class="mb-3">
+        <label asp-for="CourseId" class="form-label"></label>
+        <select asp-for="CourseId" asp-items="(SelectList)ViewBag.Courses" class="form-select">
+            <option value="0">-- Select course --</option>
+        </select>
+        <span asp-validation-for="CourseId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="VideoUrl" class="form-label"></label>
+        <input asp-for="VideoUrl" class="form-control" />
+        <span asp-validation-for="VideoUrl" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ImagesText" class="form-label"></label>
+        <textarea asp-for="ImagesText" class="form-control" rows="5"></textarea>
+        <span asp-validation-for="ImagesText" class="text-danger"></span>
+        <span id="imgErr" class="text-danger"></span>
+    </div>
+    <button class="btn btn-dark">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+<script>
+    // Browser-side check of each image line (the server checks again)
+    document.getElementById('ImagesText').form.addEventListener('submit', function (e) {
+        var rx = /^https?:\/\/\S+\.(jpg|jpeg|png|gif|webp)(\?\S*)?$/i;
+        var lines = document.getElementById('ImagesText').value.split('\n')
+            .map(function (s) { return s.trim(); }).filter(function (s) { return s; });
+        for (var i = 0; i < lines.length; i++) {
+            if (!rx.test(lines[i])) {
+                e.preventDefault();
+                document.getElementById('imgErr').textContent =
+                    'Line ' + (i + 1) + ' is not a valid image URL (http/https, ending in .jpg, .png, .gif or .webp).';
+                return;
+            }
+        }
+        document.getElementById('imgErr').textContent = '';
+    });
+</script>

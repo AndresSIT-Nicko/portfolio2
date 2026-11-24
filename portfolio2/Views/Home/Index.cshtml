@@ -1,0 +1,30 @@
+﻿@model List<Portfolio.Models.Course>
+@{
+    ViewData["Title"] = "My Portfolio";
+}
+
+<div class="hero">
+    <h1>My Portfolio</h1>
+    <p>The courses I have taken and the projects I built in them.</p>
+</div>
+
+<div class="row">
+    @foreach (var c in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 course-card">
+                <div class="card-body">
+                    <span class="badge text-bg-dark">@c.Code</span>
+                    <h5 class="card-title mt-2">@c.Title</h5>
+                    <p class="text-muted small">Year @c.YearTaken</p>
+                    <p class="card-text">@c.Description</p>
+                    <a asp-action="CourseDetails" asp-route-id="@c.CourseId" class="stretched-link">See projects →</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+@if (Model.Count == 0)
+{
+    <p class="text-muted">No courses yet.</p>
+}

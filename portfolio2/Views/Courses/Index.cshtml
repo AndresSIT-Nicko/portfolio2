@@ -1,0 +1,37 @@
+﻿@model List<Portfolio.Models.Course>
+@{
+    ViewData["Title"] = "Editor – Courses";
+}
+
+<h1>Courses <small class="text-muted fs-6">editor</small></h1>
+<a asp-action="Create" class="btn btn-dark mb-3">Add course</a>
+
+@if (TempData["Ok"] != null)
+{
+    <div class="alert alert-success">@TempData["Ok"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<table class="table align-middle">
+    <thead><tr><th>Code</th><th>Title</th><th>Year</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Code</td>
+                <td>@c.Title</td>
+                <td>@c.YearTaken</td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@c.CourseId" class="btn btn-sm btn-outline-dark">Edit</a>
+                    <form asp-action="Delete" asp-route-id="@c.CourseId" method="post" class="d-inline"
+                          onsubmit="return confirm('Delete this course?');">
+                        <button class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,36 @@
+﻿@model List<Portfolio.Models.Project>
+@{
+    ViewData["Title"] = "Editor – Projects";
+}
+
+<h1>Projects <small class="text-muted fs-6">editor</small></h1>
+<a asp-action="Create" class="btn btn-dark mb-3">Add project</a>
+
+@if (TempData["Ok"] != null)
+{
+    <div class="alert alert-success">@TempData["Ok"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<table class="table align-middle">
+    <thead><tr><th>Title</th><th>Course</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Title</td>
+                <td>@p.CourseCode</td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@p.ProjectId" class="btn btn-sm btn-outline-dark">Edit</a>
+                    <form asp-action="Delete" asp-route-id="@p.ProjectId" method="post" class="d-inline"
+                          onsubmit="return confirm('Delete this project and its images?');">
+                        <button class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
