@@ -16,8 +16,8 @@ builder.Services.AddAuthentication("Cookies")
 
 var app = builder.Build();
 
-app.UseExceptionHandler("/Home/Error");                              // friendly page for anything unexpected
-app.UseStatusCodePagesWithReExecute("/Home/Status", "?code={0}");    // 404 page
+app.UseExceptionHandler("/Home/Error");                             
+app.UseStatusCodePagesWithReExecute("/Home/Status", "?code={0}");    
 
 app.UseHttpsRedirection();
 app.UseRouting();
